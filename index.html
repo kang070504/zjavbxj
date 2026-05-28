@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>프리미엄 글래스모피즘 계산기</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <!-- 배경 장식 (블러 처리된 유기적 그라데이션 구체) -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <div class="calculator-container" id="calculator">
+    <!-- 상단 툴바 (테마 토글, 음소거, 타이틀, 공학용, 히스토리 버튼) -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <button class="icon-btn" id="theme-toggle" title="테마 변경" aria-label="Toggle Theme">
+          <!-- Sun Icon (라이트 모드로 전환 시 노출) -->
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (다크 모드로 전환 시 노출) -->
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="mute-toggle" title="소리 켜기/끄기" aria-label="Toggle Mute">
+          <!-- Volume On Icon -->
+          <svg class="volume-on-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <!-- Volume Mute Icon -->
+          <svg class="volume-mute-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="app-title">CALCULATOR</div>
+      <div class="toolbar-right">
+        <button class="icon-btn" id="scientific-toggle" title="공학용 모드" aria-label="Toggle Scientific Mode">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="history-toggle" title="계산 기록" aria-label="Toggle History">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5M12 7v5l4 2"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 계산기 디스플레이 -->
+    <div class="display" id="calculator-display">
+      <div class="formula" id="display-formula"></div>
+      <div class="current-value" id="display-current">0</div>
+      <span class="copy-tooltip">클릭하여 복사</span>
+    </div>
+
+    <!-- 키패드 영역 (공학용 및 일반 키패드를 감싸는 래퍼) -->
+    <div class="keypad-wrapper">
+      <!-- 공학용 키패드 (기본 숨김, 활성화 시 노출) -->
+      <div class="scientific-keypad" id="scientific-keypad">
+        <!-- 1행: Deg/Rad 토글, (, ) -->
+        <button class="btn btn-sci-toggle" id="rad-deg-toggle" data-action="toggle-rad">DEG</button>
+        <button class="btn btn-scientific btn-functional" data-action="parenthesis-open">(</button>
+        <button class="btn btn-scientific btn-functional" data-action="parenthesis-close">)</button>
+        
+        <!-- 2행: sin, cos, tan -->
+        <button class="btn btn-scientific" data-action="sin">sin</button>
+        <button class="btn btn-scientific" data-action="cos">cos</button>
+        <button class="btn btn-scientific" data-action="tan">tan</button>
+        
+        <!-- 3행: ln, log, √ -->
+        <button class="btn btn-scientific" data-action="ln">ln</button>
+        <button class="btn btn-scientific" data-action="log">log</button>
+        <button class="btn btn-scientific" data-action="sqrt">√</button>
+        
+        <!-- 4행: x², x^y, π -->
+        <button class="btn btn-scientific" data-action="square">x²</button>
+        <button class="btn btn-scientific" data-action="exponent">xʸ</button>
+        <button class="btn btn-scientific" data-action="pi">π</button>
+        
+        <!-- 5행: e, Ans, Exp (상수 및 유틸리티) -->
+        <button class="btn btn-scientific" data-action="euler">e</button>
+        <button class="btn btn-scientific" data-action="ans">Ans</button>
+        <button class="btn btn-scientific" data-action="exp">EXP</button>
+      </div>
+
+      <!-- 기본 사칙연산 키패드 -->
+      <div class="keypad">
+        <!-- 1행: AC, Backspace, %, / -->
+        <button class="btn btn-functional" data-action="clear">AC</button>
+        <button class="btn btn-functional" data-action="backspace" aria-label="Backspace">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+            <line x1="18" y1="9" x2="12" y2="15"></line>
+            <line x1="12" y1="9" x2="18" y2="15"></line>
+          </svg>
+        </button>
+        <button class="btn btn-functional" data-action="percent">%</button>
+        <button class="btn btn-operator" data-operator="divide">÷</button>
+  
+        <!-- 2행: 7, 8, 9, * -->
+        <button class="btn btn-number">7</button>
+        <button class="btn btn-number">8</button>
+        <button class="btn btn-number">9</button>
+        <button class="btn btn-operator" data-operator="multiply">×</button>
+  
+        <!-- 3행: 4, 5, 6, - -->
+        <button class="btn btn-number">4</button>
+        <button class="btn btn-number">5</button>
+        <button class="btn btn-number">6</button>
+        <button class="btn btn-operator" data-operator="subtract">−</button>
+  
+        <!-- 4행: 1, 2, 3, + -->
+        <button class="btn btn-number">1</button>
+        <button class="btn btn-number">2</button>
+        <button class="btn btn-number">3</button>
+        <button class="btn btn-operator" data-operator="add">+</button>
+  
+        <!-- 5행: 부호전환, 0, 소수점, = -->
+        <button class="btn btn-functional" data-action="toggle-sign">±</button>
+        <button class="btn btn-number">0</button>
+        <button class="btn btn-number" data-action="decimal">.</button>
+        <button class="btn btn-equals" data-action="calculate">=</button>
+      </div>
+    </div>
+
+    <!-- 계산 기록 패널 (슬라이드 오버) -->
+    <div class="history-panel" id="history-panel">
+      <div class="history-header">
+        <h3>계산 기록</h3>
+        <div class="history-header-actions">
+          <button class="text-btn" id="clear-history">전체 삭제</button>
+          <button class="icon-btn close-history" id="close-history" aria-label="Close History">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="history-list" id="history-list">
+        <!-- 자바스크립트에서 렌더링 -->
+        <div class="empty-history-message">기록이 없습니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 메시지 컨테이너 -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
